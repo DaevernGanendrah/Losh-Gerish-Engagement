@@ -1,0 +1,205 @@
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:#111;
+  background:#f6f7fb;
+}
+header{
+  padding:12px 16px;
+  background:#fff;
+  border-bottom:1px solid #e6e7eb;
+  position:sticky; top:0; z-index:10;
+}
+h1{ margin:0; font-size:clamp(18px,2.2vw,24px); }
+
+main{ padding:14px; }
+
+/* HALL LAYOUT */
+.hall{
+  position:relative;
+  width:min(980px, 95vw);
+  height: calc(100vh - 120px);
+  min-height: 540px;
+  margin: 0 auto;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  box-shadow:0 6px 22px rgba(0,0,0,.06);
+}
+
+/* TABLES (now 100px; small = 72px) */
+.table{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:100px; height:100px;
+  cursor:pointer;
+}
+.table.small{ width:72px; height:72px; }
+
+.table-top{
+  position:absolute; inset:0;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid #cfd4dc;
+  display:grid; place-items:center;
+  text-align:center;
+  padding:6px;
+  font-weight:700;
+  letter-spacing:.3px;
+  font-size:11px;
+  box-shadow:0 3px 10px rgba(0,0,0,.06) inset;
+}
+
+/* Seats container – we position each seat around the circle */
+.seats{
+  position:absolute;
+  inset:0;
+  pointer-events:none; /* table remains clickable */
+}
+
+.seat{
+  position:absolute;
+  width:12px; height:12px;
+  border-radius:4px;
+  background:#eef2f7;
+  border:2px solid #c3c8d0;
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+
+/* Filled seat */
+.seat.filled{
+  background:#22c55e;
+  border-color:#1a9f4c;
+}
+
+/* Modal */
+.modal{
+  position:fixed; inset:0;
+  display:none; align-items:center; justify-content:center;
+}
+.modal.show{ display:flex; }
+.modal-backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.modal-content{
+  position:relative; z-index:1;
+  width:min(520px, 92vw);
+  max-height:78vh; overflow:auto;
+  background:#fff; border-radius:14px; padding:18px 20px 16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+}
+#modalTitle{ margin:6px 0 10px; font-size:20px; }
+.close-btn{
+  position:absolute; right:10px; top:6px;
+  border:none; background:transparent; font-size:26px; opacity:.6; cursor:pointer;
+}
+.close-btn:hover{ opacity:1; }
+.name-list{ margin:0; padding-left:20px; line-height:1.8; }
+.name-row{ display:flex; align-items:center; gap:10px; }
+.name-row input{ transform:scale(1.05); }
+footer{ text-align:center; color:#666; font-size:12px; padding:12px 0 20px; }
+
+
+
+/* *{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:#111;
+  background:#f6f7fb;
+}
+header{
+  padding:16px 20px;
+  background:#fff;
+  border-bottom:1px solid #e6e7eb;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+h1{
+  margin:0;
+  font-size:clamp(18px,2.4vw,26px);
+  letter-spacing:.2px;
+}
+main{ padding:18px; }
+
+.floorplan-container{
+  position:relative;
+  max-width:min(900px, 92vw);
+  margin: 0 auto;
+}
+.floorplan-img{
+  width:100%;
+  display:block;
+  border-radius:10px;
+  box-shadow:0 6px 22px rgba(0,0,0,.08);
+}
+
+/* Circular hotspots 
+.hotspot{
+  position:absolute;
+  transform:translate(-50%, -50%);
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.02);
+  border:2px dashed rgba(0,0,0,.25);
+  cursor:pointer;
+  transition:all .18s ease-in-out;
+  outline:none;
+}
+.hotspot.small{ width:90px; height:90px; }
+
+.hotspot:hover, .hotspot:focus-visible{
+  border-color:#111;
+  background:rgba(255,255,255,.1);
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+
+/* Modal 
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal.show{ display:flex; }
+.modal-backdrop{
+  position:absolute; inset:0;
+  background:rgba(0,0,0,.4);
+}
+.modal-content{
+  position:relative;
+  z-index:1;
+  width:min(520px, 92vw);
+  max-height:80vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+  padding:20px 22px 18px;
+}
+.close-btn{
+  position:absolute;
+  right:10px; top:6px;
+  border:none; background:transparent;
+  font-size:28px; line-height:1; cursor:pointer;
+  opacity:.6; transition:opacity .12s;
+}
+.close-btn:hover{ opacity:1; }
+
+#modalTitle{
+  margin:6px 0 12px;
+  font-size:22px;
+}
+.name-list{
+  margin:0;
+  padding-left:20px;
+  line-height:1.8;
+}
+footer{
+  text-align:center;
+  color:#666;
+  font-size:12px;
+  padding:16px 0 26px;
+} */
